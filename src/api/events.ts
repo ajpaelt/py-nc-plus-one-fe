@@ -1,4 +1,4 @@
-import type { EventsItem, Event, EventApiItem, EventsApiItem, RsvpApiItem, PostEvent, PatchEvent } from "../types";
+import type { EventsItem, Event, EventApiItem, EventsApiItem, RsvpApiItem, PostEvent, PatchEvent, Attendee, AttendeeApiItem } from "../types";
 import { apiGet, authApiDel, authApiPatch, authApiPost } from "./client";
 
 
@@ -26,4 +26,9 @@ export const postEvent = async(body: PostEvent, token: string): Promise<void> =>
 
 export const patchEvent = async(event_id: number, body: PatchEvent, token: string): Promise<void> => {
     await authApiPatch<EventApiItem>(import.meta.env.VITE_API_URL, `/events/${event_id}`, body, token)
+}
+
+export const getAttendees = async(event_id: number, token: string): Promise<Attendee[]> => {
+    const data = await apiGet<AttendeeApiItem>(import.meta.env.VITE_API_URL, `/events/${event_id}/attendees`, {Authorization: `Bearer ${token}`});
+    return data.attendees;
 }
