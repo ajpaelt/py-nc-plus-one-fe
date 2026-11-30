@@ -17,6 +17,7 @@ export interface Event {
     location: string;
     address?: string;
     capacity?: number;
+    org_id: number;
     created_at: string;
     event_rank?: number;
     total_rsvps?: number;
@@ -36,6 +37,7 @@ export interface VenuesApiItem{
 }
 
 export interface PostEvent {
+    id?: number;
     title: string;
     description?: string
     starts_at: string;
@@ -58,6 +60,14 @@ export interface User {
     name: string;
     email: string;
     created_at: string;
+}
+
+export type Attendee = Pick<User, 
+    "id" | "name" | "email"
+>
+
+export interface AttendeeApiItem {
+    attendees: Attendee[]
 }
 
 export interface Rsvp {
