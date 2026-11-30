@@ -11,6 +11,8 @@ import MyRsvpsPage from "../pages/MyRsvpsPage";
 import MyEventsPage from "../pages/MyEventsPage";
 import { ProtectedRoute } from "./ProtectedRoute";
 import NewEventPage from "../pages/NewEventPage";
+import UpdateEventPage from "../pages/UpdateEventPage";
+
 
 export default function AppRoutes() {
 
@@ -27,7 +29,8 @@ export default function AppRoutes() {
                 <Route path="user" element={<UserPage />} />
                 <Route path="user/rsvps" element={<MyRsvpsPage />} />
                 <Route path="user/events" element={<MyEventsPage />} />
-                <Route path="user/events/new" element={<NewEventPage />} /> 
+                <Route path="user/events/new" element={<NewEventPage />} />
+                <Route path="events/:eventId/update" element={<UpdateEventPage />} /> 
             </Route>
 
                 <Route path="*" element={<NotFoundPage />} />
