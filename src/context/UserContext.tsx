@@ -57,9 +57,19 @@ export function UserProvider({ children }: {children: ReactNode}) {
     useEffect(() => {
         const checkToken = async () => {
             const token = readToken()
-            if (token) {
-                const user = await fetchCurrentUser(token)
-                setUserState({ status: "success", user})
+            if (token !== null) {
+                try {
+                    const user = await fetchCurrentUser(token)
+                    setUserState({ status: "success", user})
+                } catch (err) {
+                    if (err instanceof ApiError) {
+                        clearToken()
+                        setUserState({ status: "anonymous" })
+                    } else {
+                       setUserState({ status: "error", message: "Unable to fetch user" }) 
+                    }
+                }
+
             } else {
             setUserState({ status: "anonymous"})}
         }

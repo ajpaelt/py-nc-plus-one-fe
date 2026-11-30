@@ -14,7 +14,9 @@ export default function RSVPToggle(props: {id : number}) {
 
     return (
         <>
-            {userState.status === "success" && (rsvpState === true ? <button onClick={unRsvp}>unRSVP</button> : <button onClick={rsvp}>RSVP</button>)}
+            {userState.status === "success" && (rsvpState === true ?
+            <button onClick={unRsvp}>unRSVP</button> : <button onClick={rsvp}>RSVP</button>) 
+            }
         </>
     )
 }

@@ -1,9 +1,13 @@
 import { Link } from "react-router";
 import type { EventsItem } from "../types";
+import formatEventDate from "../lib/lib";
 
 
 export default function EventCard(props: EventsItem) {
     const { id, title, starts_at: start, ends_at: end, location: loc } = props
+
+
+    const [formattedStart, formattedEnd] = formatEventDate(start, end)
 
     return (
         <li className="event-card">
@@ -16,7 +20,7 @@ export default function EventCard(props: EventsItem) {
                 {loc}
             </p>
             <p>
-                starts at: {start}, ends at: {end}
+                starts: {formattedStart}, ends: {formattedEnd}
             </p>
         </li>
     )
