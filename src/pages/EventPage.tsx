@@ -3,13 +3,15 @@ import { useParams } from "react-router"
 import NotFoundPage from "./NotFoundPage"
 import EventsDetails from "../components/EventDetails"
 import RSVPToggle from "../components/RSVPToggle"
-
+import { Link } from "react-router"
+import { useUserContext } from "../context/UserContext"
+import AttendeesToggle from "../components/AttendeesToggle"
 
 export default function EventPage() {
-    const {eventId} = useParams()
-
-    let RegEx = /[a-z]/
-    if (RegEx.test(eventId!.trim())) {
+    const { eventId } = useParams()
+    const { userState } = useUserContext()
+    let regEx = /[a-z]/
+    if (regEx.test(eventId!.trim())) {
         return (
             <NotFoundPage/>
         )
@@ -26,8 +28,17 @@ export default function EventPage() {
 
     return (
         <>
-            <EventsDetails id={e.id} title={e.title} starts_at={e.starts_at} ends_at={e.ends_at} location={e.location} address={e.address} capacity={e.capacity} created_at={e.created_at}/>
+            <EventsDetails id={e.id} title={e.title} starts_at={e.starts_at} ends_at={e.ends_at} location={e.location} address={e.address} capacity={e.capacity} org_id={e.org_id} created_at={e.created_at}/>
             <RSVPToggle id={e.id}/>
+
+            {userState.status === "success" && e.org_id === userState.user.id && (
+                <>
+                    <Link to={`/events/${eventId}/update`}>
+                        Update Event
+                    </Link>
+                    <AttendeesToggle event_id={e.id} />
+                </>) }
+
         </>
     )
 }
